@@ -1,13 +1,31 @@
 # TangoSeg-Data-Splits
 
 Derived metadata that make the partitions and measurements of the accompanying
-crack-segmentation study reproducible.
+crack-segmentation study reproducible. The study is published in *Computer-Aided
+Civil and Infrastructure Engineering*
+([doi:10.1016/j.cacaie.2026.100286](https://doi.org/10.1016/j.cacaie.2026.100286)).
 
 **No dataset images are redistributed here.** The four benchmarks used in the
 study are released by their original teams under their own licences; this
 repository publishes only *derived* metadata — split indices, SHA-256 manifests,
 machine-readable results, and the scripts needed to check a local download and
 regenerate the partitions.
+
+## How to cite
+
+Cite the paper for its findings:
+
+> Wang, H., Gong, H., Liu, H., Ji, Y., & Cong, L. (2026). Sources of accuracy
+> variation in deep crack-segmentation models: A controlled study of protocol,
+> pretraining, budget, and priors. *Computer-Aided Civil and Infrastructure
+> Engineering*, Article 100286. https://doi.org/10.1016/j.cacaie.2026.100286
+
+Cite the files themselves by a Zenodo version DOI, so that the numbers stay tied
+to the archive they came from. The paper's data-availability statement cites the
+concept DOI [10.5281/zenodo.22202977](https://doi.org/10.5281/zenodo.22202977)
+and names v2.0.0, [10.5281/zenodo.23885826](https://doi.org/10.5281/zenodo.23885826),
+as the version holding its revision materials. See [Versions](#versions) for
+what each release changed.
 
 ## What is in here
 
@@ -343,7 +361,7 @@ describe that working domain.
 Each release is archived on Zenodo. The concept DOI
 [10.5281/zenodo.22202977](https://doi.org/10.5281/zenodo.22202977) resolves to
 the newest version. A fixed version DOI should be used when citing the exact
-archive accompanying a manuscript submission.
+archive behind a set of reported numbers.
 
 Record metadata — authors, resource type, keywords, licence — is declared in
 [`.zenodo.json`](.zenodo.json) rather than inferred by Zenodo from the GitHub
@@ -355,9 +373,15 @@ resource type — and adding the file does not correct them. Each record's title
 and description are still taken from its GitHub release, which is why
 `.zenodo.json` declares neither.
 
-The accompanying manuscript is not yet published and has no DOI, so no related
-identifier points to it. One will be declared in `.zenodo.json` once that DOI
-exists, and will appear on versions archived from that point onward.
+The accompanying paper is published: Wang, Gong, Liu, Ji and Cong, "Sources of
+accuracy variation in deep crack-segmentation models: A controlled study of
+protocol, pretraining, budget, and priors", *Computer-Aided Civil and
+Infrastructure Engineering* (2026), Article 100286,
+[doi:10.1016/j.cacaie.2026.100286](https://doi.org/10.1016/j.cacaie.2026.100286).
+`.zenodo.json` now declares that DOI as a related identifier (`isSupplementTo`).
+By the rule above, the link appears only on versions archived from the next
+release onward. The records for v2.0.0 and earlier were archived before the
+paper had a DOI, so they carry no link to it, and Zenodo will not add one.
 
 - **v1.8.0 (2026-09-15)** — measured inference cost joins the comparative
   table. `benchmarks/latency_b8.json` is new and `public_ods_ALL.json` gains two
