@@ -41,5 +41,13 @@
     "CamCrack789",
     "CrackMap"
   ],
-  "notes": "<p>Derived metadata that make the partitions and measurements of the accompanying crack-segmentation study reproducible: split index files, per-file SHA-256 manifests of the audited dataset copies, machine-readable benchmark results, and the scripts that verify a local download and regenerate the partitions. No images or annotations from the four source datasets (DeepCrack, Crack500, CamCrack789, CrackMap) are redistributed here; those remain under the terms set by their original authors.</p><p>The accompanying manuscript is not yet published and has no DOI, so this record deliberately carries no related identifier pointing to it. An <code>isSupplementTo</code> relation will be declared once that DOI exists, and will appear on versions archived from that point onward.</p><p>This record's metadata is declared in the repository's <code>.zenodo.json</code> rather than inferred from GitHub. That file was added after v1.3.0, so the records for v1.0.0 through v1.3.0 keep the metadata Zenodo derived at the time — a single creator and a software resource type — and are not revised retroactively.</p>"
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.cacaie.2026.100286",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes":"<p>Derived metadata that make the partitions and measurements of the accompanying crack-segmentation study reproducible: split index files, per-file SHA-256 manifests of the audited dataset copies, machine-readable benchmark results, and the scripts that verify a local download and regenerate the partitions. No images or annotations from the four source datasets (DeepCrack, Crack500, CamCrack789, CrackMap) are redistributed here; those remain under the terms set by their original authors.</p><p>The accompanying paper is published in Computer-Aided Civil and Infrastructure Engineering (2026), Article 100286, https://doi.org/10.1016/j.cacaie.2026.100286, and this record declares it through an <code>isSupplementTo</code> related identifier. Versions up to v2.0.0 were archived before the paper had a DOI and carry no such link; Zenodo does not add it to them retroactively.</p><p>This record's metadata is declared in the repository's <code>.zenodo.json</code> rather than inferred from GitHub. That file was added after v1.3.0, so the records for v1.0.0 through v1.3.0 keep the metadata Zenodo derived at the time — a single creator and a software resource type — and are not revised retroactively.</p>"
 }
