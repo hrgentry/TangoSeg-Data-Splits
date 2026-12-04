@@ -383,6 +383,39 @@ By the rule above, the link appears only on versions archived from the next
 release onward. The records for v2.0.0 and earlier were archived before the
 paper had a DOI, so they carry no link to it, and Zenodo will not add one.
 
+- **v2.0.0 (2026-11-02)** — materials of the revised manuscript, in a new
+  directory, [`revision_2026/`](revision_2026/README.md). Outside it, this
+  README gained one row in the table above; every other file is byte-identical
+  to v1.8.0. This is the version the published paper names,
+  [10.5281/zenodo.23885826](https://doi.org/10.5281/zenodo.23885826).
+
+  The revision changes what the accuracy numbers are. Every matrix cell is
+  retrained with three seeds (42, 43, 44) and scored by held-out F1: the
+  threshold is selected on the validation split and frozen, and DeepCrack,
+  whose validation and test lists coincide, is cross-fitted on two halves of
+  its test set. Test-selected ODS is kept only as an upper bound. The
+  partition controls are repeated with fixed test images, the training budget
+  is split into duration and schedule rescaling, the matched TANGO contrasts
+  move to five seeds with crack-geometry metrics, the two pretraining sources
+  are compared against one shared from-scratch reference, and six models are
+  retrained at native resolution.
+
+  **The paper's accuracy numbers therefore come from `revision_2026/`, not from
+  `benchmarks/`.** The top-level files still hold the v1.8.0 matrix, one run
+  per cell scored by test-selected ODS, and they still supply the parameter
+  counts, FLOPs, latency and peak memory the paper reports. The new directory
+  carries what the revised results are computed from: machine-readable
+  results for each revised table and section; per-image histograms of
+  foreground and background pixel counts in 1,001 score bins for every
+  evaluated checkpoint, from which every threshold rule, F1, average precision
+  and bootstrap interval can be recomputed; per-image geometry metrics; the
+  fixed-test Crack500 and five-fold CrackMap splits; per-epoch validation
+  scalars and the dumped configuration of the training runs; the training
+  configurations and the evaluation and statistics scripts; and the revised
+  supplementary material. No images, annotations, model weights or
+  third-party model source code are included. `revision_2026/README.md` maps
+  each file to the section of the paper it supports.
+
 - **v1.8.0 (2026-09-15)** — measured inference cost joins the comparative
   table. `benchmarks/latency_b8.json` is new and `public_ods_ALL.json` gains two
   fields per model, `latency_ms` and `peak_mem_GB`. No existing value in any
